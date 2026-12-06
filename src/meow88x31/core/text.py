@@ -60,9 +60,12 @@ def draw_centered_text(
     fg_gradient: list[tuple[int, int, int]] | None = None,
     img: Image.Image | None = None,
     gradient_direction: str = "horizontal",
+    layout_text: str | None = None,
     **kwargs,
 ):
-    tw, th = measure_text(text, font)
+    # layout_text lets animations that show part of the text (e.g. typing)
+    # keep it anchored where the full text sits, so it doesn't jitter.
+    tw, th = measure_text(layout_text if layout_text is not None else text, font)
     x = max(0, (width - tw) // 2)
     y = max(1, (height - th) // 2 + y_offset - 1)
 

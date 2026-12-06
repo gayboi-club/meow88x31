@@ -37,6 +37,7 @@ class TypingAnimation(Animation):
                     border_gradient=badge.border_gradient,
                     gradient=badge.gradient,
                     gradient_direction=badge.gradient_direction,
+                    layout_text=text,
                 )
                 frames.append(img)
         return frames

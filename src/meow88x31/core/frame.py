@@ -29,6 +29,7 @@ def render_frame(
     gradient: list | None = None,
     gradient_direction: str = "horizontal",
     anim_modifier=None,
+    layout_text: str | None = None,
 ) -> Image.Image:
     img = Image.new("RGBA", (CANVAS_W, CANVAS_H), (0, 0, 0, 0))
     fg = parse_color(fg_color) if isinstance(fg_color, str) else fg_color
@@ -60,7 +61,7 @@ def render_frame(
         fg_grad_for_text = [parse_color(c) if isinstance(c, str) else c for c in fg_gradient] if fg_gradient else None
 
     if not font_size:
-        font_size = calc_auto_font_size(text, font_path, font_weight=font_weight)
+        font_size = calc_auto_font_size(layout_text if layout_text is not None else text, font_path, font_weight=font_weight)
     draw = ImageDraw.Draw(img)
     font = load_font(font_path, font_size, weight=font_weight)
 
@@ -76,7 +77,7 @@ def render_frame(
         extra_overlay = anim_modifier.get("overlay")
 
     tb_color = parse_color(text_border_color) if isinstance(text_border_color, str) else (text_border_color if text_border_color else None)
-    draw_centered_text(draw, display_text, font, fg, CANVAS_W, CANVAS_H, y_offset=char_offset, border_color=tb_color, border_width=text_border_width, fg_gradient=fg_grad_for_text, img=img, gradient_direction=gradient_direction)
+    draw_centered_text(draw, display_text, font, fg, CANVAS_W, CANVAS_H, y_offset=char_offset, border_color=tb_color, border_width=text_border_width, fg_gradient=fg_grad_for_text, img=img, gradient_direction=gradient_direction, layout_text=layout_text)
 
     if particle_overlay:
         for px, py, pcolor, psize in particle_overlay:
